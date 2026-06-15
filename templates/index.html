@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-content">
+        <h1>Welcome to The Alterverse</h1>
+        <p class="hero-subtitle">Connect across infinite alternate realities</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('register') }}" class="btn btn-primary btn-large">Join the Alterverse</a>
+            <a href="{{ url_for('login') }}" class="btn btn-secondary btn-large">Enter Portal</a>
+        </div>
+    </div>
+    <div class="hero-features">
+        <div class="feature-card">
+            <div class="feature-icon">🌍</div>
+            <h3>Multiple Realities</h3>
+            <p>Explore and interact across different alternate realities</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">💬</div>
+            <h3>Reality-Specific Feeds</h3>
+            <p>Share posts and connect within each reality</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🔄</div>
+            <h3>Reality Switching</h3>
+            <p>Seamlessly switch between different realities</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="feed-container">
+    <div class="reality-sidebar">
+        <h3>Alternate Realities</h3>
+        <div class="reality-list">
+            {% for reality in realities %}
+                <a href="{{ url_for('switch_reality', reality_id=reality.id) }}" 
+                   class="reality-item {% if current_reality.id == reality.id %}active{% endif %}"
+                   style="border-left: 4px solid {{ reality.color }}">
+                    <div class="reality-name">{{ reality.name }}</div>
+                    <div class="reality-description">{{ reality.description }}</div>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="feed-main">
+        <div class="current-reality-header" style="border-top: 4px solid {{ current_reality.color }}">
+            <h2>🌌 {{ current_reality.name }}</h2>
+            <p class="reality-desc">{{ current_reality.description }}</p>
+        </div>
+
+        <div class="create-post">
+            <form method="POST" action="{{ url_for('create_post') }}">
+                <div class="form-group">
+                    <textarea name="content" placeholder="Share something in {{ current_reality.name }}..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Post to {{ current_reality.name }}</button>
+            </form>
+        </div>
+
+        <div class="posts-feed">
+            {% if posts %}
+                {% for post in posts %}
+                    <div class="post-card">
+                        <div class="post-header">
+                            <div class="post-author">
+                                <strong>{{ post.author.username }}</strong>
+                                <span class="post-reality" style="color: {{ post.reality.color }}">in {{ post.reality.name }}</span>
+                            </div>
+                            <div class="post-time">{{ post.timestamp.strftime('%Y-%m-%d %H:%M') }}</div>
+                        </div>
+                        <div class="post-content">{{ post.content }}</div>
+                        <div class="post-actions">
+                            <a href="{{ url_for('like_post', post_id=post.id) }}" class="btn-like">
+                                ❤️ {{ post.likes }}
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="no-posts">
+                    <p>No posts in this reality yet. Be the first to share!</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
